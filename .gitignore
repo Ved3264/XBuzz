@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+.env
+uploads/
+vector_store/
+*.log
+*.sqlite3
+*.csv
+*.json
+*.xlsx
+*.tmp
+*.bak
+*.swp
+.DS_Store   
