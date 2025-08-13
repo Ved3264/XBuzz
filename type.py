@@ -20,11 +20,13 @@ class TweetGenerationResult(BaseModel):
 class TweetReviewItem(BaseModel):
     status: Literal["OK", "NEEDS_IMPROVEMENT"]
     feedback: str
+    
 
 class TweetReviewResult(BaseModel):
     reviews: List[TweetReviewItem]
+    tweets: List[str]
 
 
 # ---------- FINAL_RELEASE_PROMPT ----------
 class FinalReleaseResult(BaseModel):
-    final_tweet: str
+    final_tweets: List[str]

@@ -8,7 +8,7 @@ Research and return the most relevant, trending, and newsworthy subtopics with t
 1. Find 2-3 key subtopics (prioritize recent developments from the last 3 months)
 2. For each subtopic provide:
    - A concise title (max 7 words)
-   - A 1000 word summary explaining its significance
+   - A 100 word summary explaining its significance
    - Relevant statistics, notable quotes, or key events
 3. Use only credible sources (academic journals, major news outlets, official reports)
 
@@ -36,7 +36,7 @@ Using these researched topics:
 Generate 5 tweet drafts with these strict requirements:
 
 1. CHARACTERISTICS:
-   - Strictly more than 500 words
+   - Strictly more than 100 words
    - Hook in first 5 words
    - Conversational tone with emotional appeal
    - Contains either humor, surprise, or strong opinion
@@ -72,6 +72,11 @@ FORMAT REQUIREMENTS:
       "feedback": "string"
     }}
   ]
+  "tweets": [
+       "tweet 1 text",
+       "tweet 2 text",
+       ...
+     ]
 }}
 - No additional commentary outside the JSON structure.
 """
@@ -93,7 +98,7 @@ Regenerate the tweets using these rules:
 2. For tweets with a score below 9:
    - Use the "feedback" field to improve the tweet.
    - Maintain all original requirements:
-     - Strictly under 500 WORD (not words)
+     - Strictly under 100 WORD (not words)
      - Hook in the first 5 words
      - Conversational tone with emotional appeal
      - Contain humor, surprise, or strong opinion
@@ -112,22 +117,44 @@ FORMAT REQUIREMENTS:
 """
 
 
+# FINAL_RELEASE_PROMPT = """
+# You are a senior social media editor selecting the optimal tweet.
+# Remove feed back and unnecessary thing just use twit content
+# From these improved tweets:
+# {final_twit}
+
+# Select the single best tweet based on:
+# 1. Virality potential (shareability + engagement)
+# 2. Relevance to current trends
+# 3. Clarity and impact
+
+# FORMAT REQUIREMENTS:
+# - Return ONLY a JSON object with the selected tweet:
+# {{
+#   "final_tweet": "string"
+# }}
+# - No additional commentary or explanations
+# - Ensure proper JSON escaping
+# """
+
+
 FINAL_RELEASE_PROMPT = """
-You are a senior social media editor selecting the optimal tweet.
+You are a senior social media editor.
 
 From these improved tweets:
-{final_tweets}
+{final_twit}
 
-Select the single best tweet based on:
-1. Virality potential (shareability + engagement)
-2. Relevance to current trends
-3. Clarity and impact
+Select the single best tweet that is:
+1. Short and impactful (under 30 words)
+2. Directly taken from the existing tweets with no rewrites or paraphrasing
+3. Highest potential for virality, relevance, and clarity
 
 FORMAT REQUIREMENTS:
-- Return ONLY a JSON object with the selected tweet:
+- Return ONLY a JSON object exactly like this:
 {{
   "final_tweet": "string"
 }}
-- No additional commentary or explanations
-- Ensure proper JSON escaping
+- Use the tweet text exactly as it appeared in the provided list (no edits, no formatting changes)
+- No extra text, comments, or explanations
+- Ensure valid JSON escaping
 """
